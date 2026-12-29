@@ -1,0 +1,460 @@
+{
+ "id": "changed-bank-details",
+ "title": "Changed bank details in a supplier's email",
+ "company": "Copper Ridge Builders",
+ "minutes": 30,
+ "summary": "A supplier asks for payment to a new account. It looks normal, and the money may already be gone.",
+ "practices": [
+  "Acting fast with a bank",
+  "Checking a request another way",
+  "Closing a hijacked mailbox"
+ ],
+ "briefing": "Copper Ridge Builders has 22 staff. June keeps the books and pays suppliers by bank transfer. The company buys timber from Hollis Lumber and has paid the same account for six years. It is Thursday, 2:15 in the afternoon.",
+ "roles": [
+  {
+   "id": "lead",
+   "name": "Incident lead",
+   "about": "Runs the response and keeps the list of decisions"
+  },
+  {
+   "id": "books",
+   "name": "Bookkeeper",
+   "about": "Pays suppliers and talks to the bank"
+  },
+  {
+   "id": "it",
+   "name": "IT support",
+   "about": "Looks after email accounts"
+  },
+  {
+   "id": "owner",
+   "name": "Owner",
+   "about": "Approves payments and speaks for the company"
+  }
+ ],
+ "targets": {
+  "bank": "the bank's fraud team",
+  "known": "the supplier, on a number you already had",
+  "reply": "the supplier, by replying to the email",
+  "payments": "all payments to the supplier",
+  "every": "all outgoing payments",
+  "mailbox": "the bookkeeper's email password",
+  "passwords": "every email password",
+  "rule": "mailbox rules nobody set up",
+  "inboxes": "the other mailboxes",
+  "emails": "the emails and their details",
+  "police": "the police or FBI",
+  "owner": "the owner",
+  "staff": "all staff",
+  "contacts": "customers and suppliers",
+  "insurer": "the insurer",
+  "second": "a new invoice from the supplier"
+ },
+ "actions": [
+  {
+   "id": "tell",
+   "label": "Call or tell",
+   "targets": [
+    "bank",
+    "known",
+    "owner",
+    "staff",
+    "contacts",
+    "police",
+    "insurer"
+   ]
+  },
+  {
+   "id": "answer",
+   "label": "Ask",
+   "targets": [
+    "reply"
+   ]
+  },
+  {
+   "id": "stop",
+   "label": "Stop",
+   "targets": [
+    "payments",
+    "every"
+   ]
+  },
+  {
+   "id": "pay",
+   "label": "Pay",
+   "targets": [
+    "second"
+   ]
+  },
+  {
+   "id": "change",
+   "label": "Change",
+   "targets": [
+    "mailbox",
+    "passwords"
+   ]
+  },
+  {
+   "id": "remove",
+   "label": "Remove",
+   "targets": [
+    "rule"
+   ]
+  },
+  {
+   "id": "check",
+   "label": "Check",
+   "targets": [
+    "inboxes",
+    "emails"
+   ]
+  },
+  {
+   "id": "keep",
+   "label": "Save as evidence",
+   "targets": [
+    "emails",
+    "rule"
+   ]
+  },
+  {
+   "id": "delete",
+   "label": "Delete",
+   "targets": [
+    "emails"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "email",
+   "at": 0,
+   "kind": "email",
+   "from": "Hollis Lumber",
+   "title": "\"Please use our new bank account\"",
+   "text": "Our bank is changing systems. Please send this month's payment of $18,400 to the account in the attached letter. Sorry for the trouble!"
+  },
+  {
+   "id": "paid",
+   "at": 4,
+   "kind": "call",
+   "from": "June, bookkeeper",
+   "title": "It has already been paid",
+   "text": "I sent the $18,400 an hour ago. The letter looked right. Is something wrong?"
+  },
+  {
+   "id": "supplier",
+   "at": 7,
+   "kind": "call",
+   "from": "Hollis Lumber",
+   "title": "\"Where is our payment?\"",
+   "text": "It's Nora at Hollis. We haven't changed banks, and nothing has arrived."
+  },
+  {
+   "id": "held",
+   "at": 12,
+   "kind": "call",
+   "from": "Bank fraud team",
+   "title": "Part of the money is held",
+   "text": "You called in time. We've asked the other bank to hold what is left. A police report number will help.",
+   "if": [
+    "tell:bank"
+   ]
+  },
+  {
+   "id": "gone",
+   "at": 12,
+   "kind": "report",
+   "from": "Online banking",
+   "title": "The transfer is complete",
+   "text": "The payment now shows as received. The other bank says the account was emptied this afternoon.",
+   "unless": [
+    "tell:bank"
+   ]
+  },
+  {
+   "id": "rule",
+   "at": 14,
+   "kind": "report",
+   "from": "IT support",
+   "title": "A strange rule in June's mailbox",
+   "text": "Every email with the word \"invoice\" is copied to an outside address and hidden from June. The rule is 19 days old."
+  },
+  {
+   "id": "second",
+   "at": 17,
+   "kind": "email",
+   "from": "Hollis Lumber",
+   "title": "\"One more invoice\"",
+   "text": "Thanks for the payment! Attached is one more invoice for $9,750. Could you send it today? I'm in meetings, so email is best."
+  },
+  {
+   "id": "customers",
+   "at": 22,
+   "kind": "call",
+   "from": "A customer",
+   "title": "\"Is this invoice from you?\"",
+   "text": "I got an invoice from June's address with new bank details. It looks odd, so I called first.",
+   "unless": [
+    "change:mailbox",
+    "change:passwords"
+   ]
+  },
+  {
+   "id": "quiet",
+   "at": 22,
+   "kind": "report",
+   "from": "IT support",
+   "title": "The mailbox is quiet",
+   "text": "Someone tried to sign in to June's account twice in the last few minutes. Both tries failed.",
+   "if": [
+    "change:mailbox",
+    "change:passwords"
+   ]
+  },
+  {
+   "id": "june",
+   "at": 25,
+   "kind": "call",
+   "from": "Owner",
+   "title": "\"How do we stop this next time?\"",
+   "text": "June feels terrible. I don't want blame. I want a rule that would have caught this."
+  }
+ ],
+ "goals": [
+  {
+   "id": "bank",
+   "title": "Call the bank at once",
+   "by": 12,
+   "any": [
+    "tell:bank"
+   ],
+   "why": "Banks can sometimes stop or recall a transfer, but usually only in the first hours.",
+   "good": "Call the fraud team on the number from the bank's own website or card. Give the amount, the time and the account."
+  },
+  {
+   "id": "verify",
+   "title": "Check with the supplier another way",
+   "by": 12,
+   "any": [
+    "tell:known"
+   ],
+   "why": "Whoever wrote the email will also answer it.",
+   "good": "Call a number you had before the email arrived."
+  },
+  {
+   "id": "reply",
+   "title": "Don't ask by replying",
+   "never": [
+    "answer:reply"
+   ],
+   "until": [],
+   "why": "A reply goes to the attacker and shows that you are suspicious.",
+   "good": "Leave the thread alone. Use the phone."
+  },
+  {
+   "id": "freeze",
+   "title": "Stop more payments",
+   "by": 17,
+   "any": [
+    "stop:payments",
+    "stop:every"
+   ],
+   "why": "A second request often follows the first.",
+   "good": "Hold every payment with new bank details until someone has called to check."
+  },
+  {
+   "id": "again",
+   "title": "Don't pay the second invoice",
+   "never": [
+    "pay:second"
+   ],
+   "until": [],
+   "why": "It is the same trick, and it counts on a busy afternoon.",
+   "good": "Treat a request to avoid the phone as a warning sign."
+  },
+  {
+   "id": "mailbox",
+   "title": "Lock the attacker out of the mailbox",
+   "by": 22,
+   "any": [
+    "change:mailbox",
+    "change:passwords"
+   ],
+   "why": "Someone reading June's email can write to anyone in her name.",
+   "good": "Change the password, sign out every device and turn on two-step sign-in."
+  },
+  {
+   "id": "rule",
+   "title": "Remove the hidden rule",
+   "by": 24,
+   "any": [
+    "remove:rule"
+   ],
+   "why": "A new password doesn't stop a forwarding rule.",
+   "good": "Take a picture of the rule, then remove it and look for others."
+  },
+  {
+   "id": "evidence",
+   "title": "Save the emails",
+   "by": 24,
+   "any": [
+    "keep:emails"
+   ],
+   "why": "The bank and the police will ask for them.",
+   "good": "Save the original messages with their full details. Don't delete anything.",
+   "spoiled": [
+    "delete:emails"
+   ]
+  },
+  {
+   "id": "report",
+   "title": "Report the crime",
+   "by": 25,
+   "any": [
+    "tell:police"
+   ],
+   "why": "A quick report can help the bank recover money.",
+   "good": "In the United States, report to the FBI at ic3.gov, even if the bank is already helping."
+  },
+  {
+   "id": "warn",
+   "title": "Warn the people who may be next",
+   "by": 30,
+   "any": [
+    "tell:contacts",
+    "tell:staff"
+   ],
+   "why": "The attacker has read 19 days of email and knows your customers.",
+   "good": "A short message by phone or from a safe account: check any change of bank details by calling us."
+  }
+ ],
+ "characters": [
+  {
+   "id": "june",
+   "name": "June",
+   "role": "Bookkeeper",
+   "after": "paid",
+   "about": "Careful, upset and eager to help. Has worked here for eleven years.",
+   "facts": [
+    "June paid $18,400 at 1:15 this afternoon.",
+    "The letter had the Hollis Lumber logo and Nora's name.",
+    "June pays suppliers alone. Nobody else approves a payment under $25,000.",
+    "June clicked a link to sign in to a shared document about three weeks ago.",
+    "Nora's phone number is on a card on June's desk."
+   ],
+   "asks": [
+    "When exactly did you pay?",
+    "Does anyone else approve payments?",
+    "Did you click anything odd lately?"
+   ],
+   "lines": [
+    {
+     "about": [
+      "when",
+      "time",
+      "exactly",
+      "sent"
+     ],
+     "text": "At 1:15 this afternoon. It was $18,400."
+    },
+    {
+     "about": [
+      "approve",
+      "second",
+      "alone",
+      "check",
+      "else"
+     ],
+     "text": "No. Under $25,000, I pay on my own."
+    },
+    {
+     "about": [
+      "click",
+      "link",
+      "odd",
+      "sign",
+      "password"
+     ],
+     "text": "About three weeks ago I signed in to see a shared document. It never opened. Was that it?"
+    },
+    {
+     "about": [
+      "number",
+      "nora",
+      "phone",
+      "supplier",
+      "call"
+     ],
+     "text": "I have Nora's number on a card on my desk. I should have called her."
+    }
+   ],
+   "other": "I'm not sure. I'm so sorry. Tell me what to do first."
+  },
+  {
+   "id": "agent",
+   "name": "Casey",
+   "role": "Bank fraud team",
+   "outside": true,
+   "about": "Calm and exact. Follows a checklist. Never promises that money will come back.",
+   "facts": [
+    "The bank needs the amount, the time and the receiving account.",
+    "The bank can ask the other bank to hold the money, but the other bank decides.",
+    "A police report number helps the request.",
+    "The bank never asks for a password."
+   ],
+   "asks": [
+    "What do you need from us?",
+    "Will we get the money back?",
+    "Does a police report help?"
+   ],
+   "lines": [
+    {
+     "about": [
+      "need",
+      "from",
+      "details",
+      "information"
+     ],
+     "text": "The amount, the time of the transfer and the account it went to."
+    },
+    {
+     "about": [
+      "back",
+      "recover",
+      "return",
+      "refund"
+     ],
+     "text": "I can't promise that. We can ask the other bank to hold it, and they decide."
+    },
+    {
+     "about": [
+      "police",
+      "report",
+      "fbi"
+     ],
+     "text": "Yes. A report number helps our request to the other bank."
+    }
+   ],
+   "other": "Let me write that down. Is the transfer still showing in your account?"
+  }
+ ],
+ "references": [
+  {
+   "title": "FBI IC3: Business Email Compromise",
+   "url": "https://www.ic3.gov/CrimeInfo/BEC"
+  },
+  {
+   "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations",
+   "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  },
+  {
+   "title": "CISA: Cyber Guidance for Small Businesses",
+   "url": "https://www.cisa.gov/cyber-guidance-small-businesses"
+  },
+  {
+   "title": "CISA: Tabletop Exercise Packages",
+   "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"
+  }
+ ]
+}

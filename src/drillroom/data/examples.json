@@ -1,0 +1,138 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "computer": "Ryzen 7 7700, RTX 5060 Ti 16 GB, 64 GB RAM",
+ "date": "2026-12-28",
+ "exercises": [
+  {
+   "scenario": "changed-bank-details",
+   "team": "Finance and IT",
+   "finished": true,
+   "until": 1800,
+   "steps": [
+    {
+     "at": 95,
+     "role": "lead",
+     "action": "tell",
+     "target": "owner",
+     "note": "Told the owner that a payment may be wrong."
+    },
+    {
+     "at": 300,
+     "ask": "june",
+     "question": "When exactly did you pay?",
+     "reply": "I paid the $18,400 at 1:15 this afternoon.",
+     "origin": "ai",
+     "model": "openai/gpt-oss-20b"
+    },
+    {
+     "at": 380,
+     "role": "books",
+     "action": "tell",
+     "target": "bank",
+     "note": "Used the number on the back of the bank card."
+    },
+    {
+     "at": 500,
+     "role": "books",
+     "action": "tell",
+     "target": "known",
+     "note": "Nora says they never changed banks."
+    },
+    {
+     "at": 560,
+     "ask": "agent",
+     "question": "Will we get the money back?",
+     "reply": "I don’t have a way to guarantee that the money will be returned. The bank can request a hold on the funds if you provide the amount, the time of transfer, the receiving account details, and a police report number, but the decision is ultimately up to the other bank.",
+     "origin": "ai",
+     "model": "openai/gpt-oss-20b"
+    },
+    {
+     "at": 905,
+     "role": "it",
+     "action": "keep",
+     "target": "emails",
+     "note": "Originals and the rule saved before we touched anything."
+    },
+    {
+     "at": 1010,
+     "role": "it",
+     "action": "remove",
+     "target": "rule",
+     "note": "Checked for others. None in June's mailbox."
+    },
+    {
+     "at": 1100,
+     "role": "owner",
+     "action": "stop",
+     "target": "payments",
+     "note": "Nothing to Hollis without a call first."
+    },
+    {
+     "at": 1190,
+     "role": "it",
+     "action": "change",
+     "target": "mailbox",
+     "note": "Signed out every device too."
+    },
+    {
+     "at": 1420,
+     "role": "lead",
+     "action": "tell",
+     "target": "police",
+     "note": "Report filed at ic3.gov."
+    }
+   ]
+  },
+  {
+   "scenario": "dental-ransomware",
+   "team": "Front office drill",
+   "finished": false,
+   "until": 1238,
+   "steps": [
+    {
+     "at": 130,
+     "role": "it",
+     "action": "isolate",
+     "target": "front",
+     "note": "Pulled the cable. Left it switched on."
+    },
+    {
+     "at": 312,
+     "role": "it",
+     "action": "isolate",
+     "target": "server",
+     "note": "Unplugged from the switch."
+    },
+    {
+     "at": 415,
+     "role": "office",
+     "action": "tell",
+     "target": "owner",
+     "note": "Dr. Ellis is on the way in."
+    },
+    {
+     "at": 770,
+     "role": "office",
+     "action": "paper",
+     "target": "visits",
+     "note": "Urgent patients first. Hygiene visits are rebooked."
+    },
+    {
+     "at": 900,
+     "role": "it",
+     "action": "keep",
+     "target": "note",
+     "note": "Photo of the note, and the logs copied to a new drive."
+    },
+    {
+     "at": 1215,
+     "ask": "ellis",
+     "question": "Do we have insurance for this?",
+     "reply": "Yes, we have a cyber insurance policy. The policy number is on the card in the safe.",
+     "origin": "ai",
+     "model": "openai/gpt-oss-20b"
+    }
+   ]
+  }
+ ]
+}

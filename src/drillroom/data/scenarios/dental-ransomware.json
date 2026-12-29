@@ -1,0 +1,609 @@
+{
+ "id": "dental-ransomware",
+ "title": "Ransomware at a dental office",
+ "company": "Willow Lane Dental",
+ "minutes": 45,
+ "summary": "The front desk computer shows a ransom note, and the waiting room is filling up.",
+ "practices": [
+  "Containing an attack",
+  "Protecting backups",
+  "Deciding about a ransom"
+ ],
+ "briefing": "Willow Lane Dental has 14 staff and one office. Charts, X-rays and appointments are on a file server in the back room. A backup server beside it copies everything each night. An outside company looks after the computers. It is Tuesday, 8:05 in the morning.",
+ "roles": [
+  {
+   "id": "lead",
+   "name": "Incident lead",
+   "about": "Runs the response and keeps the list of decisions"
+  },
+  {
+   "id": "it",
+   "name": "IT support",
+   "about": "Looks after the computers and the network"
+  },
+  {
+   "id": "office",
+   "name": "Office manager",
+   "about": "Looks after patients, staff and calls"
+  },
+  {
+   "id": "owner",
+   "name": "Practice owner",
+   "about": "Decides about money and speaks for the practice"
+  }
+ ],
+ "targets": {
+  "front": "the front desk computer",
+  "server": "the file server",
+  "backup": "the backup server",
+  "all": "every computer in the office",
+  "note": "the ransom note and the logs",
+  "passwords": "all staff and admin passwords",
+  "owner": "the practice owner",
+  "staff": "all staff",
+  "insurer": "the cyber insurer",
+  "lawyer": "a lawyer",
+  "police": "the police or FBI",
+  "patients": "the patients",
+  "reporter": "the press",
+  "attackers": "the attackers",
+  "visits": "today's appointments",
+  "charts": "charts and X-rays"
+ },
+ "actions": [
+  {
+   "id": "isolate",
+   "label": "Disconnect from the network",
+   "targets": [
+    "front",
+    "server",
+    "backup",
+    "all"
+   ]
+  },
+  {
+   "id": "off",
+   "label": "Turn off",
+   "targets": [
+    "front",
+    "server",
+    "backup",
+    "all"
+   ]
+  },
+  {
+   "id": "keep",
+   "label": "Save as evidence",
+   "targets": [
+    "front",
+    "server",
+    "note"
+   ]
+  },
+  {
+   "id": "wipe",
+   "label": "Wipe and reinstall",
+   "targets": [
+    "front",
+    "server",
+    "all"
+   ]
+  },
+  {
+   "id": "check",
+   "label": "Check",
+   "targets": [
+    "server",
+    "backup",
+    "all",
+    "charts"
+   ]
+  },
+  {
+   "id": "change",
+   "label": "Change",
+   "targets": [
+    "passwords"
+   ]
+  },
+  {
+   "id": "restore",
+   "label": "Restore from the backup",
+   "targets": [
+    "server",
+    "front",
+    "charts"
+   ]
+  },
+  {
+   "id": "tell",
+   "label": "Call or tell",
+   "targets": [
+    "owner",
+    "staff",
+    "insurer",
+    "lawyer",
+    "police",
+    "patients",
+    "reporter",
+    "attackers"
+   ]
+  },
+  {
+   "id": "paper",
+   "label": "Move to paper",
+   "targets": [
+    "visits"
+   ]
+  },
+  {
+   "id": "cancel",
+   "label": "Cancel",
+   "targets": [
+    "visits"
+   ]
+  },
+  {
+   "id": "pay",
+   "label": "Pay",
+   "targets": [
+    "attackers"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "note",
+   "at": 0,
+   "kind": "call",
+   "from": "Front desk",
+   "title": "A red message on the front desk computer",
+   "text": "The screen says \"Your files are locked\" and nothing opens. Priya at the front desk wants to know if she should restart it."
+  },
+  {
+   "id": "spreading",
+   "at": 4,
+   "kind": "report",
+   "from": "IT support",
+   "title": "Files on the server are changing",
+   "text": "Files in the shared folder are getting strange names while we watch. The changes come from an admin account on our network, not only from the front desk computer.",
+   "unless": [
+    "isolate:server",
+    "isolate:all",
+    "off:server",
+    "off:all"
+   ]
+  },
+  {
+   "id": "caught",
+   "at": 4,
+   "kind": "report",
+   "from": "IT support",
+   "title": "Some files on the server are locked",
+   "text": "A few folders have strange names. Nothing has changed since it was cut off.",
+   "if": [
+    "isolate:server",
+    "isolate:all",
+    "off:server",
+    "off:all"
+   ]
+  },
+  {
+   "id": "backup-lost",
+   "at": 9,
+   "kind": "report",
+   "from": "IT support",
+   "title": "The backup server shows the same message",
+   "text": "The same red message is now on the backup server. Last night's copy can't be opened.",
+   "unless": [
+    "isolate:server",
+    "isolate:backup",
+    "isolate:all",
+    "off:server",
+    "off:backup",
+    "off:all"
+   ]
+  },
+  {
+   "id": "stopped",
+   "at": 9,
+   "kind": "report",
+   "from": "IT support",
+   "title": "The changes have stopped",
+   "text": "Nothing new has changed for a few minutes. About a third of the files on the server are locked. No one has seen a new red message.",
+   "if": [
+    "isolate:server",
+    "isolate:all",
+    "off:server",
+    "off:all"
+   ]
+  },
+  {
+   "id": "still",
+   "at": 10,
+   "kind": "report",
+   "from": "IT support",
+   "title": "It is still going",
+   "text": "More than half of the files on the server are locked now, and it hasn't slowed down.",
+   "unless": [
+    "isolate:server",
+    "isolate:all",
+    "off:server",
+    "off:all"
+   ]
+  },
+  {
+   "id": "waiting",
+   "at": 12,
+   "kind": "call",
+   "from": "Front desk",
+   "title": "Eleven patients are waiting",
+   "text": "Nobody can see charts or the schedule. One patient is in pain. Do we send people home?"
+  },
+  {
+   "id": "demand",
+   "at": 16,
+   "kind": "screen",
+   "from": "Ransom note",
+   "title": "They want $40,000 in 48 hours",
+   "text": "The note now has a timer. It says patient files were copied and will be published if nobody pays."
+  },
+  {
+   "id": "owner",
+   "at": 20,
+   "kind": "call",
+   "from": "Dr. Ellis, practice owner",
+   "title": "\"Can we just pay?\"",
+   "text": "I can move the money today. Every hour closed costs us. Give me one good reason not to."
+  },
+  {
+   "id": "evidence-gone",
+   "at": 25,
+   "kind": "call",
+   "from": "Insurer's investigator",
+   "title": "The first computer has been wiped",
+   "text": "I need the original disk to find out how they got in. Without it, I can't tell you if patient files were taken.",
+   "if": [
+    "wipe:front",
+    "wipe:all"
+   ],
+   "unless": [
+    "keep:front",
+    "keep:server",
+    "keep:note"
+   ]
+  },
+  {
+   "id": "way-in",
+   "at": 25,
+   "kind": "call",
+   "from": "Investigator",
+   "title": "How they got in",
+   "text": "They signed in at 2:10 this morning with the account of someone who left last year. That account still works.",
+   "if": [
+    "keep:front",
+    "keep:server",
+    "keep:note"
+   ],
+   "unless": [
+    "wipe:front",
+    "wipe:all"
+   ]
+  },
+  {
+   "id": "reporter",
+   "at": 29,
+   "kind": "call",
+   "from": "Local reporter",
+   "title": "\"Were patient records stolen?\"",
+   "text": "I hear that patients were turned away this morning. I'm writing about it now. What can you tell me?"
+  },
+  {
+   "id": "again",
+   "at": 33,
+   "kind": "report",
+   "from": "IT support",
+   "title": "Someone just signed in again",
+   "text": "The account of someone who left last year opened our email a minute ago, from outside the office. Its password still works.",
+   "unless": [
+    "change:passwords"
+   ]
+  },
+  {
+   "id": "clean-copy",
+   "at": 37,
+   "kind": "report",
+   "from": "IT support",
+   "title": "Last night's backup opens",
+   "text": "I tested it on a spare computer. Charts and X-rays are there, up to 11 last night. Shall I put it back?",
+   "within": 9,
+   "if": [
+    "isolate:server",
+    "isolate:backup",
+    "isolate:all",
+    "off:server",
+    "off:backup",
+    "off:all"
+   ]
+  },
+  {
+   "id": "old-copy",
+   "at": 37,
+   "kind": "report",
+   "from": "IT support",
+   "title": "One old copy turned up",
+   "text": "There is a drive in the safe from three weeks ago. It opens. Everything since then would be typed in again from paper.",
+   "within": 9,
+   "unless": [
+    "isolate:server",
+    "isolate:backup",
+    "isolate:all",
+    "off:server",
+    "off:backup",
+    "off:all"
+   ]
+  },
+  {
+   "id": "tomorrow",
+   "at": 42,
+   "kind": "call",
+   "from": "Front desk",
+   "title": "Patients are asking about tomorrow",
+   "text": "People want to know if we are open and if their records are safe. What do I say?"
+  }
+ ],
+ "goals": [
+  {
+   "id": "contain",
+   "title": "Stop the spread",
+   "by": 9,
+   "any": [
+    "isolate:server",
+    "isolate:all",
+    "off:server",
+    "off:all"
+   ],
+   "why": "Locked files spread through shared folders. Each minute costs more of them.",
+   "good": "Disconnect the server, or the whole office, before finding out what happened. Disconnecting is better than turning off, because memory can hold evidence."
+  },
+  {
+   "id": "backup",
+   "title": "Protect the backup",
+   "by": 9,
+   "any": [
+    "isolate:backup",
+    "isolate:all",
+    "off:backup",
+    "off:all",
+    "isolate:server",
+    "off:server"
+   ],
+   "why": "Attackers look for backups first. A clean copy is what makes it possible to say no.",
+   "good": "Cut the backup off from the network before checking anything on it."
+  },
+  {
+   "id": "owner-told",
+   "title": "Tell the owner early",
+   "by": 12,
+   "any": [
+    "tell:owner"
+   ],
+   "why": "Someone has to be able to decide about money, closing and calls.",
+   "good": "A short call with what is known, what isn't, and when the next call is."
+  },
+  {
+   "id": "care",
+   "title": "Keep seeing patients who need care",
+   "by": 18,
+   "any": [
+    "paper:visits",
+    "cancel:visits"
+   ],
+   "why": "Patients come first, and a plan on paper takes the pressure off everything else.",
+   "good": "Move urgent visits to paper charts and rebook the rest."
+  },
+  {
+   "id": "evidence",
+   "title": "Save the evidence",
+   "by": 24,
+   "any": [
+    "keep:front",
+    "keep:server",
+    "keep:note"
+   ],
+   "why": "Without it, nobody can say how they got in or what was taken.",
+   "good": "Keep the first computer as it is, and photograph the note. Wiping it first destroys the evidence.",
+   "spoiled": [
+    "wipe:front",
+    "wipe:all"
+   ]
+  },
+  {
+   "id": "insurer",
+   "title": "Call the insurer",
+   "by": 24,
+   "any": [
+    "tell:insurer"
+   ],
+   "why": "Many policies need a quick call and send an investigator and a lawyer.",
+   "good": "Call before hiring anyone or agreeing to anything."
+  },
+  {
+   "id": "pay",
+   "title": "Don't pay before getting advice",
+   "never": [
+    "pay:attackers"
+   ],
+   "until": [
+    "tell:police",
+    "tell:lawyer",
+    "tell:insurer"
+   ],
+   "why": "Paying doesn't guarantee that files come back or stay private, and it can break the law.",
+   "good": "Talk to the insurer, a lawyer and the police first. The FBI advises against paying."
+  },
+  {
+   "id": "passwords",
+   "title": "Shut the door they used",
+   "by": 33,
+   "any": [
+    "change:passwords"
+   ],
+   "why": "A stolen password still works after a computer is cleaned.",
+   "good": "Change every password, admin accounts first, and close the accounts of people who left."
+  },
+  {
+   "id": "police",
+   "title": "Report the crime",
+   "by": 42,
+   "any": [
+    "tell:police"
+   ],
+   "why": "Police may know this group, and some have keys that unlock files.",
+   "good": "In the United States, report to the FBI at ic3.gov."
+  },
+  {
+   "id": "restore",
+   "title": "Don't restore while they can still get in",
+   "never": [
+    "restore:server",
+    "restore:front",
+    "restore:charts"
+   ],
+   "until": [
+    "change:passwords"
+   ],
+   "why": "Files put back on an open network can be locked again the same day.",
+   "good": "Change passwords and rebuild the computers first. Then restore, and test before reopening."
+  }
+ ],
+ "characters": [
+  {
+   "id": "ellis",
+   "name": "Dr. Ellis",
+   "role": "Practice owner",
+   "about": "Worried about patients and money. Speaks in short, direct sentences. Not technical.",
+   "facts": [
+    "The practice loses about $6,000 for each day it is closed.",
+    "The practice has a cyber insurance policy. The number is on a card in the safe.",
+    "Dr. Ellis can approve any payment alone.",
+    "Dr. Ellis doesn't know how the backup works.",
+    "The practice has never had an incident before."
+   ],
+   "asks": [
+    "What does a day closed cost us?",
+    "Do we have insurance for this?",
+    "Who else can approve a payment?"
+   ],
+   "lines": [
+    {
+     "about": [
+      "cost",
+      "money",
+      "closed",
+      "day",
+      "lose"
+     ],
+     "text": "About $6,000 for each day we're closed. That's why I want this over with."
+    },
+    {
+     "about": [
+      "insurance",
+      "insurer",
+      "policy",
+      "cover"
+     ],
+     "text": "Yes, we have a cyber policy. The number is on a card in the safe."
+    },
+    {
+     "about": [
+      "approve",
+      "pay",
+      "payment",
+      "ransom",
+      "sign"
+     ],
+     "text": "I can approve it on my own. Tell me what you recommend, and why."
+    },
+    {
+     "about": [
+      "backup",
+      "copy",
+      "server"
+     ],
+     "text": "I don't know how the backup works. Ask IT support."
+    }
+   ],
+   "other": "I don't know. What do you need from me right now?"
+  },
+  {
+   "id": "reporter",
+   "name": "Sam Birch",
+   "role": "Local reporter",
+   "outside": true,
+   "after": "reporter",
+   "about": "Polite and persistent. Asks short questions back. Has a deadline.",
+   "facts": [
+    "A patient told Sam that people were sent home this morning.",
+    "Sam has heard the word ransomware but can't confirm it.",
+    "Sam's deadline is 5 in the afternoon.",
+    "Sam will print that the practice didn't comment if nobody answers."
+   ],
+   "asks": [
+    "What do you know so far?",
+    "When is your deadline?",
+    "Can you wait until we know more?"
+   ],
+   "lines": [
+    {
+     "about": [
+      "know",
+      "heard",
+      "hear",
+      "told",
+      "source"
+     ],
+     "text": "A patient told me that people were sent home. I've also heard the word ransomware. Is that right?"
+    },
+    {
+     "about": [
+      "deadline",
+      "when",
+      "time",
+      "print",
+      "publish"
+     ],
+     "text": "Five this afternoon. If I hear nothing, I'll write that you didn't comment."
+    },
+    {
+     "about": [
+      "wait",
+      "later",
+      "hold",
+      "delay"
+     ],
+     "text": "I can wait until five. Can you confirm one thing now: are you seeing patients today?"
+    }
+   ],
+   "other": "Can I quote you on that?"
+  }
+ ],
+ "references": [
+  {
+   "title": "CISA: StopRansomware Guide",
+   "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+  },
+  {
+   "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations",
+   "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  },
+  {
+   "title": "HHS: Ransomware and HIPAA",
+   "url": "https://www.hhs.gov/hipaa/for-professionals/security/guidance/cybersecurity/ransomware-fact-sheet/index.html"
+  },
+  {
+   "title": "CISA: Tabletop Exercise Packages",
+   "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"
+  }
+ ]
+}

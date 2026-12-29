@@ -1,0 +1,452 @@
+{
+ "id": "lost-laptop",
+ "title": "A lost laptop with client records",
+ "company": "Marigold Home Care",
+ "minutes": 30,
+ "summary": "A care worker left a laptop on a train. Nobody is sure what was on it or if it was locked.",
+ "practices": [
+  "Locking a lost device",
+  "Finding out what was exposed",
+  "Deciding who must be told"
+ ],
+ "briefing": "Marigold Home Care visits 640 clients in their homes. Care workers carry laptops with the visit schedule. The office can lock or erase a laptop from a distance, if it is set up for that. It is Monday, 8:30 in the morning.",
+ "roles": [
+  {
+   "id": "lead",
+   "name": "Incident lead",
+   "about": "Runs the response and keeps the list of decisions"
+  },
+  {
+   "id": "it",
+   "name": "IT support",
+   "about": "Looks after laptops and accounts"
+  },
+  {
+   "id": "care",
+   "name": "Care manager",
+   "about": "Knows the clients and the care workers"
+  },
+  {
+   "id": "director",
+   "name": "Director",
+   "about": "Decides what is said outside the company"
+  }
+ ],
+ "targets": {
+  "laptop": "the laptop, from a distance",
+  "account": "the care worker's passwords",
+  "passwords": "every staff password",
+  "disk": "whether the disk was encrypted",
+  "files": "which files were on the laptop",
+  "signins": "recent sign-ins",
+  "train": "the train company's lost property office",
+  "police": "the police",
+  "lawyer": "a lawyer",
+  "insurer": "the insurer",
+  "director": "the director",
+  "worker": "the care worker",
+  "clients": "the clients",
+  "regulator": "the regulator",
+  "timeline": "the times and what was found",
+  "visits": "today's visits"
+ },
+ "actions": [
+  {
+   "id": "lock",
+   "label": "Lock",
+   "targets": [
+    "laptop"
+   ]
+  },
+  {
+   "id": "erase",
+   "label": "Erase",
+   "targets": [
+    "laptop"
+   ]
+  },
+  {
+   "id": "change",
+   "label": "Change",
+   "targets": [
+    "account",
+    "passwords"
+   ]
+  },
+  {
+   "id": "check",
+   "label": "Check",
+   "targets": [
+    "disk",
+    "files",
+    "signins"
+   ]
+  },
+  {
+   "id": "tell",
+   "label": "Call or tell",
+   "targets": [
+    "train",
+    "police",
+    "lawyer",
+    "insurer",
+    "director",
+    "clients",
+    "regulator"
+   ]
+  },
+  {
+   "id": "ask",
+   "label": "Ask for details from",
+   "targets": [
+    "worker"
+   ]
+  },
+  {
+   "id": "write",
+   "label": "Write down",
+   "targets": [
+    "timeline"
+   ]
+  },
+  {
+   "id": "cover",
+   "label": "Arrange cover for",
+   "targets": [
+    "visits"
+   ]
+  },
+  {
+   "id": "dismiss",
+   "label": "Suspend",
+   "targets": [
+    "worker"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "lost",
+   "at": 0,
+   "kind": "call",
+   "from": "Tariq, care worker",
+   "title": "\"I left my laptop on the train\"",
+   "text": "I got off at 7:40 and the bag was still on the seat. I'm really sorry. I have my first visit at nine."
+  },
+  {
+   "id": "unknown",
+   "at": 4,
+   "kind": "report",
+   "from": "IT support",
+   "title": "Encryption: unknown",
+   "text": "Our list says \"unknown\" for that laptop. Most of them are encrypted, but I can't prove this one is."
+  },
+  {
+   "id": "sticky",
+   "at": 7,
+   "kind": "call",
+   "from": "Tariq, care worker",
+   "title": "The password was in the bag",
+   "text": "There's something else. I had the password on a note in the same pocket.",
+   "unless": [
+    "ask:worker"
+   ]
+  },
+  {
+   "id": "sticky-asked",
+   "at": 7,
+   "kind": "call",
+   "from": "Tariq, care worker",
+   "title": "\"Since you asked\"",
+   "text": "The password was on a note in the same pocket. The laptop was closed but not shut down.",
+   "if": [
+    "ask:worker"
+   ]
+  },
+  {
+   "id": "list",
+   "at": 11,
+   "kind": "report",
+   "from": "Care manager",
+   "title": "The client list was on it",
+   "text": "The schedule file has the names, addresses and door codes of all 640 clients."
+  },
+  {
+   "id": "locked",
+   "at": 14,
+   "kind": "report",
+   "from": "IT support",
+   "title": "The laptop has been locked",
+   "text": "It came online for a minute and took the command. No file was opened after 7:40.",
+   "if": [
+    "lock:laptop",
+    "erase:laptop"
+   ]
+  },
+  {
+   "id": "signin",
+   "at": 14,
+   "kind": "report",
+   "from": "IT support",
+   "title": "Someone is signed in as Tariq",
+   "text": "His email was opened a few minutes ago from a place we don't know.",
+   "unless": [
+    "lock:laptop",
+    "erase:laptop",
+    "change:account",
+    "change:passwords"
+   ]
+  },
+  {
+   "id": "bag",
+   "at": 18,
+   "kind": "call",
+   "from": "Lost property office",
+   "title": "The bag has been handed in",
+   "text": "We have a blue bag from the 7:15 train. There's a lunch box and a badge in it. No laptop.",
+   "if": [
+    "tell:train"
+   ]
+  },
+  {
+   "id": "client",
+   "at": 21,
+   "kind": "call",
+   "from": "A client's daughter",
+   "title": "\"Is my mother's door code safe?\"",
+   "text": "A neighbor works with you and told me. My mother lives alone. When were you going to call?"
+  },
+  {
+   "id": "who",
+   "at": 25,
+   "kind": "call",
+   "from": "Director",
+   "title": "\"Who do we have to tell, and by when?\"",
+   "text": "I want to do the right thing and I don't want to get the law wrong. What do you suggest?"
+  }
+ ],
+ "goals": [
+  {
+   "id": "lock",
+   "title": "Lock or erase the laptop",
+   "by": 14,
+   "any": [
+    "lock:laptop",
+    "erase:laptop"
+   ],
+   "why": "The command only works once the laptop is online, so it has to be waiting.",
+   "good": "Send the command at once. Locking keeps the chance to see if a file was opened."
+  },
+  {
+   "id": "accounts",
+   "title": "Change the worker's passwords",
+   "by": 14,
+   "any": [
+    "change:account",
+    "change:passwords"
+   ],
+   "why": "A signed-in laptop is a way into email and everything else.",
+   "good": "Change the passwords and sign out every device."
+  },
+  {
+   "id": "ask",
+   "title": "Ask the worker for the details",
+   "by": 7,
+   "any": [
+    "ask:worker"
+   ],
+   "why": "People share the awkward parts when they are asked calmly.",
+   "good": "Where, when, was it on, was a password with it. Thank them for calling."
+  },
+  {
+   "id": "blame",
+   "title": "Don't punish the person who reported it",
+   "never": [
+    "dismiss:worker"
+   ],
+   "until": [],
+   "why": "If reporting gets people suspended, the next loss will be reported late or never.",
+   "good": "Thank them, get the facts and look at the process later."
+  },
+  {
+   "id": "data",
+   "title": "Find out what was on it",
+   "by": 18,
+   "any": [
+    "check:files"
+   ],
+   "why": "Who must be told depends on what was exposed.",
+   "good": "Ask the people who use the laptop, and check the last synced files."
+  },
+  {
+   "id": "disk",
+   "title": "Look for proof of encryption",
+   "by": 18,
+   "any": [
+    "check:disk"
+   ],
+   "why": "With proof of encryption, many laws treat a loss very differently.",
+   "good": "Look for a saved recovery key or a report from the management tool. \"Probably\" isn't proof."
+  },
+  {
+   "id": "lost",
+   "title": "Report the loss",
+   "by": 18,
+   "any": [
+    "tell:train",
+    "tell:police"
+   ],
+   "why": "Most lost things are handed in, and a report number is needed later.",
+   "good": "Call the train company first, then the police."
+  },
+  {
+   "id": "lawyer",
+   "title": "Get legal advice",
+   "by": 25,
+   "any": [
+    "tell:lawyer"
+   ],
+   "why": "The time limits for telling people start early and differ by place.",
+   "good": "Bring the time of the loss, the list of data and what is known about encryption."
+  },
+  {
+   "id": "early",
+   "title": "Don't tell clients before you know what to say",
+   "never": [
+    "tell:clients"
+   ],
+   "until": [
+    "check:files",
+    "tell:lawyer"
+   ],
+   "why": "A first message that turns out wrong does more harm than one that comes two hours later.",
+   "good": "Know what was on the laptop and get advice first. Then be quick, plain and honest."
+  },
+  {
+   "id": "record",
+   "title": "Keep a written record",
+   "by": 25,
+   "any": [
+    "write:timeline"
+   ],
+   "why": "Regulators and insurers ask what you knew and when.",
+   "good": "One page with times: lost, reported, locked, checked, decided."
+  }
+ ],
+ "characters": [
+  {
+   "id": "tariq",
+   "name": "Tariq",
+   "role": "Care worker",
+   "about": "Honest, embarrassed and in a hurry to get to a client.",
+   "facts": [
+    "Tariq took the 7:15 train and got off at 7:40.",
+    "The laptop was in a blue bag with a lunch box and a badge.",
+    "The laptop was closed but not shut down.",
+    "Tariq wants to tell the office something else about the bag, but not in a hurry.",
+    "Tariq's first visit is at nine."
+   ],
+   "asks": [
+    "Was the laptop switched off?",
+    "What else was in the bag?",
+    "Which train was it?"
+   ],
+   "lines": [
+    {
+     "about": [
+      "off",
+      "shut",
+      "closed",
+      "switched",
+      "locked"
+     ],
+     "text": "I closed it, but I didn't shut it down."
+    },
+    {
+     "about": [
+      "bag",
+      "else",
+      "inside",
+      "password",
+      "note"
+     ],
+     "text": "My lunch and my badge. There's one more thing. Let me check my pockets and call you back."
+    },
+    {
+     "about": [
+      "train",
+      "where",
+      "which",
+      "when"
+     ],
+     "text": "The 7:15. I got off at 7:40. It's a blue bag."
+    }
+   ],
+   "other": "I don't know. I have a visit at nine. Should I still go?"
+  },
+  {
+   "id": "ortiz",
+   "name": "Ms. Ortiz",
+   "role": "Director",
+   "about": "Thoughtful and careful with words. Wants options and a recommendation.",
+   "facts": [
+    "The company has an outside lawyer who answers the same day.",
+    "The company has an insurance policy that covers lost data.",
+    "Nobody has written a plan for telling clients.",
+    "Ms. Ortiz wants to speak to clients herself."
+   ],
+   "asks": [
+    "Do we have a lawyer we can call?",
+    "Who should speak to clients?",
+    "Do we have a plan for this?"
+   ],
+   "lines": [
+    {
+     "about": [
+      "lawyer",
+      "legal",
+      "law"
+     ],
+     "text": "Yes, and she answers the same day. What should I ask her?"
+    },
+    {
+     "about": [
+      "clients",
+      "speak",
+      "tell",
+      "message"
+     ],
+     "text": "I want to speak to clients myself. Help me with what we know for certain."
+    },
+    {
+     "about": [
+      "plan",
+      "policy",
+      "insurance",
+      "insurer"
+     ],
+     "text": "We have insurance for lost data. Nobody has written a plan for telling clients."
+    }
+   ],
+   "other": "What are my options, and which one do you recommend?"
+  }
+ ],
+ "references": [
+  {
+   "title": "FTC: Data Breach Response, a Guide for Business",
+   "url": "https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business"
+  },
+  {
+   "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations",
+   "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+  },
+  {
+   "title": "NIST SP 800-111: Storage Encryption for End User Devices",
+   "url": "https://csrc.nist.gov/pubs/sp/800/111/final"
+  },
+  {
+   "title": "CISA: Tabletop Exercise Packages",
+   "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"
+  }
+ ]
+}
